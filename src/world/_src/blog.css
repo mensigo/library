@@ -147,6 +147,7 @@ h1.post__t {
 .post__body.prose h2 { margin-top: 44px; font-size: clamp(24px, 2.2vw, 30px); }
 .post__body.prose h2:not(.u-kicker)::before { content: none; }
 .post__body.prose li::marker { color: var(--acc); }
+.post__body.prose code.nowrap { white-space: nowrap; }
 
 .post + .post::before {
   content: "· · ·";
