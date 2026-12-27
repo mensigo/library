@@ -475,7 +475,10 @@ body { --acc: var(--g); --acc-soft: color-mix(in srgb, var(--g) 14%, transparent
 
   .wrap { padding: 58px 16px 32px; }
 
-  .mark { width: 72px; }
+  .mark {
+    width: 72px;
+    view-transition-name: none;
+  }
 
   .layout {
     display: flex;

@@ -3,7 +3,7 @@ title: Property
 
 upd_date: 2026-06-22
 
-tg_desc: python-property
+tg_desc: Как использовать @property в Python для чтения, изменения и удаления атрибутов.
 tg_pub_time: 2026-06-22
 
 tags:

@@ -1,11 +1,18 @@
 {# OG/Telegram-теги: без них ссылка на заметку в Telegram приходит без превью.
    Подключает world/shell.njk. #}
-<meta name="title" content="{{ title }}">
-<meta property="og:site_name" content="my-site.com">
-<meta property="og:description" content="{{ tg_desc | default('Some description..') }}">
-<meta property="og:type" content="article">
-<meta property="og:title" content="{{ title }}">
+{%- set summary = description or lede or noteGroup.desc or tg_desc or 'Тех. заметки, обзоры аниме/игр, лайфстайл.' -%}
+{%- set article = bundle == 'note' or (bundle == 'blog' and id is defined) -%}
+<meta name="title" content="{{ title | escape }}">
+<meta name="description" content="{{ summary | escape }}">
+<meta property="og:site_name" content="lib.stars-enjoyer.coffee">
+<meta property="og:description" content="{{ summary | escape }}">
+<meta property="og:type" content="{{ 'article' if article else 'website' }}">
+<meta property="og:title" content="{{ title | escape }}">
+{% if article -%}
 <meta property="article:author" content="lonalone">
-<meta property="article:published_time" content="{{ tg_pub_time | default('2025-11-01T00:00:00+03:00') | dateToRfc3339 }}">
+{% if tg_pub_time or date -%}
+<meta property="article:published_time" content="{{ (tg_pub_time or date) | dateToRfc3339 }}">
+{% endif -%}
+{% endif -%}
 <meta property="telegram:channel" content="@lonalone1">
 <meta property="tg:site_verification" content="g7j8/rPFXfhyrq5q0QQV7EsYWv4=">

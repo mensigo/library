@@ -147,31 +147,12 @@ h1 .co { color: var(--acc); }
   50% { translate: 0 -7px; }
 }
 
-.card:hover,
-.card:focus-visible {
-  transform: translateY(-6px);
-  border-color: var(--acc);
-  background: rgba(30, 20, 14, .6);
-  outline: none;
-}
-
-/* Выбранная карточка (W/S, курсор) светится теплым, как лампы в комнате */
-.card.is-active {
-  border-color: rgba(240, 169, 74, .6);
-  background: rgba(34, 22, 13, .58);
-  box-shadow:
-    0 0 38px rgba(255, 170, 80, .2),
-    inset 0 0 30px rgba(255, 170, 80, .08);
-}
-
 .card__k {
   font: 500 10px/1 var(--mono);
   letter-spacing: .16em;
   text-transform: uppercase;
   color: var(--ink-3);
 }
-
-.card.is-active .card__k { color: var(--acc); }
 
 .card__t {
   margin-top: 10px;
@@ -207,9 +188,6 @@ h1 .co { color: var(--acc); }
   color: var(--ink);
   transition: translate .35s var(--ease);
 }
-
-.card:hover .card__m i,
-.card.is-active .card__m i { translate: 4px 0; }
 
 /* ---------- fog transition ---------- */
 
@@ -454,15 +432,6 @@ h1 .co { color: var(--acc); }
   transition: border-color .35s var(--ease), background .35s var(--ease), box-shadow .35s var(--ease);
 }
 
-/* Выбранная группа светится своим цветом, как выбранная карточка в комнате */
-.group.is-on {
-  border-color: color-mix(in srgb, var(--g) 62%, transparent);
-  background: rgba(24, 17, 14, .66);
-  box-shadow:
-    0 0 38px color-mix(in srgb, var(--g) 20%, transparent),
-    inset 0 0 30px color-mix(in srgb, var(--g) 8%, transparent);
-}
-
 /* Название ужато до своего текста, иначе при переезде на страницу группы оно растянется */
 .group__t {
   align-self: flex-start;
@@ -471,8 +440,6 @@ h1 .co { color: var(--acc); }
   line-height: 1.05;
   transition: color .3s var(--ease);
 }
-
-.group.is-on .group__t { color: var(--g); }
 
 .group__d {
   margin-top: 6px;
@@ -500,7 +467,56 @@ h1 .co { color: var(--acc); }
   transition: translate .35s var(--ease);
 }
 
-.group.is-on .group__m i { translate: 4px 0; }
+@media (hover: hover) and (width > 1100px) {
+  .card:hover,
+  .card:focus-visible {
+    transform: translateY(-6px);
+    border-color: var(--acc);
+    background: rgba(30, 20, 14, .6);
+    outline: none;
+  }
+
+  /* Выбранная карточка (W/S, курсор) светится теплым, как лампы в комнате */
+  .card.is-active {
+    border-color: rgba(240, 169, 74, .6);
+    background: rgba(34, 22, 13, .58);
+    box-shadow:
+      0 0 38px rgba(255, 170, 80, .2),
+      inset 0 0 30px rgba(255, 170, 80, .08);
+  }
+
+  .card.is-active .card__k { color: var(--acc); }
+
+  .card:hover .card__m i,
+  .card.is-active .card__m i { translate: 4px 0; }
+
+  /* Выбранная группа светится своим цветом, как выбранная карточка в комнате */
+  .group.is-on {
+    border-color: color-mix(in srgb, var(--g) 62%, transparent);
+    background: rgba(24, 17, 14, .66);
+    box-shadow:
+      0 0 38px color-mix(in srgb, var(--g) 20%, transparent),
+      inset 0 0 30px color-mix(in srgb, var(--g) 8%, transparent);
+  }
+
+  .group.is-on .group__t { color: var(--g); }
+
+  .group.is-on .group__m i { translate: 4px 0; }
+}
+
+/* На телефоне рамка вспыхивает только при касании (wall.js).
+   Выбор группы для перехода (.is-on) сам по себе карточку не подсвечивает. */
+@media (hover: none), (max-width: 1100px) {
+  .card, .group {
+    -webkit-tap-highlight-color: transparent;
+    --tap-border: color-mix(in srgb, var(--g, var(--acc)) 55%, transparent);
+  }
+
+  .card:focus-visible, .group:focus-visible {
+    outline: 2px solid var(--g, var(--acc));
+    outline-offset: 3px;
+  }
+}
 
 /* Группа из одних черновиков: знак рисуется, но перейти пока некуда.
    Название не глушим - на светлом фоне серое терялось; о черновике говорит пунктир. */
@@ -644,53 +660,48 @@ h1 .co { color: var(--acc); }
 /* ---------- narrow screens ---------- */
 
 @media (max-width: 1100px) {
+  .hero {
+    height: auto;
+    min-height: max(560px, 100svh);
+  }
+
   .stage {
-    left: calc(var(--sw) * -.05);
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 28%);
-    mask-image: linear-gradient(to bottom, transparent, #000 28%);
+    width: var(--room-w);
+    left: calc(var(--edge) - var(--room-w));
+    opacity: .56;
   }
 
   .panel {
+    position: relative;
     display: block;
-    top: 58px;
-    left: 0;
-    right: 0;
-    width: auto;
+    inset: auto;
+    width: min(100%, 460px);
+    padding: 58px 16px 38px;
   }
 
-  .panel__head { margin: 0 16px; }
+  .panel__head { margin: 0; }
 
   .panel__head h1 { font-size: clamp(32px, 6vw, 48px); }
 
-  /* На телефоне три карточки не помещаются в ряд — здесь карусель уместна */
   .cards {
-    flex-direction: row;
     gap: 10px;
     margin-top: 20px;
-    padding: 0 16px 8px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    scrollbar-width: none;
   }
-
-  .cards::-webkit-scrollbar { display: none; }
 
   .card {
-    flex: 0 0 min(68%, 280px);
-    min-height: 150px;
-    scroll-snap-align: start;
     animation: none;
+    -webkit-backdrop-filter: blur(4px);
+    backdrop-filter: blur(4px);
   }
 
-  /* Кадр на узком экране сдвинут влево на 5% своей ширины (.stage выше).
-     Камера встает так, что фонари висят у правого края, а слева от них пустая стена.
-     Синхронно с --cam-at в notes.css. */
+  /* Центр между кальяном и чайником. По возможности отсекаем левую часть дивана. */
   :root {
-    --edge: calc(var(--sw) * .95);
+    --room-w: max(166.67vw, calc(max(560px, 100svh) * var(--ratio)));
+    --edge: clamp(100vw, 50vw + var(--room-w) * .4, var(--room-w) * .51);
     --cam: calc(var(--wall-x) + var(--wall-w) * .8 - 100vw);
   }
 
-  /* Как и кадр, стена сверху растворяется в фоне под текстом; срез по столбу идет
+  /* Стена сверху растворяется в фоне под текстом; срез по столбу идет
      на всю высоту */
   .wall {
     -webkit-mask-image: linear-gradient(to right, transparent 16.7%, #000 16.7%), linear-gradient(to bottom, transparent, #000 28%);
@@ -714,11 +725,15 @@ h1 .co { color: var(--acc); }
 
   .wallui::before { display: none; }
 
-  .sigil {
-    left: calc(80% - 66vw);
-    bottom: 38svh;
-    width: min(24svh, 52vw);
-  }
+  .sigil { display: none; }
+}
+
+/* На низком экране счетчик помещается рядом с номером раздела. */
+@media (max-width: 1100px) and (max-height: 680px) {
+  .panel__head h1 { font-size: 32px; }
+  .card { display: grid; grid-template-columns: 1fr auto; align-items: center; }
+  .card__m { grid-area: 1 / 2; padding-top: 0; }
+  .card__t, .card__d { grid-column: 1 / -1; }
 }
 
 @media (prefers-reduced-motion: reduce) {

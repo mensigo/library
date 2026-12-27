@@ -3,7 +3,7 @@ title: Classmethod / Staticmethod
 
 upd_date: 2026-06-22
 
-tg_desc: python-classmethod-staticmethod
+tg_desc: Чем отличаются @classmethod и @staticmethod в Python и когда какой декоратор использовать.
 tg_pub_time: 2026-06-22
 
 tags:

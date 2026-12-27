@@ -12,7 +12,7 @@
   var groups = Array.prototype.slice.call(ui.querySelectorAll('.group'));
   var sigils = Array.prototype.slice.call(hero.querySelectorAll('.sigil'));
   var caps = Array.prototype.slice.call(hero.querySelectorAll('.keys kbd'));
-  var noHover = window.matchMedia('(hover: none)').matches;
+  var compact = window.matchMedia('(hover: none), (max-width: 1100px)');
   var still = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   // В каждом из двух мест выбран один пункт: карточка в комнате, группа у стены.
@@ -26,7 +26,7 @@
 
   function pickCard(i) {
     card = (i + cards.length) % cards.length;
-    cards.forEach(function (c, n) { c.classList.toggle('is-active', !noHover && n === card); });
+    cards.forEach(function (c, n) { c.classList.toggle('is-active', n === card); });
   }
 
   // Знак на стене рисуется для выбранной группы; show=false гасит все.
@@ -81,6 +81,15 @@
     setTimeout(function () { location.href = g.href; }, still ? 0 : 350);
   }
 
+  // :active на сенсорном экране может сработать только при отпускании.
+  // Начинаем подсветку сразу, не задерживая переход по ссылке.
+  cards.concat(groups).forEach(function (item) {
+    item.addEventListener('pointerdown', function (e) {
+      if (!compact.matches || e.button || item.getAttribute('aria-disabled') === 'true') return;
+      item.animate([{ borderColor: 'var(--tap-border)' }, {}], 200);
+    });
+  });
+
   cards.forEach(function (c, n) {
     c.addEventListener('mouseenter', function () { pickCard(n); });
     c.addEventListener('focus', function () { pickCard(n); });
@@ -98,6 +107,8 @@
       }
       // Открытие в новой вкладке остается обычной ссылкой
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
+      // На узком экране знака на стене нет, ждать вспышки не нужно.
+      if (window.matchMedia('(max-width: 1100px)').matches) return;
       e.preventDefault();
       go(g, n);
     });
@@ -132,12 +143,16 @@
 
     var step = k === 'w' ? -1 : k === 's' ? 1 : 0;
     if (atWall()) {
-      if (step) draw(group + step);
-      else if (k === 'd') groups[group].click();
+      if (step) {
+        draw(group + step);
+        if (compact.matches) groups[group].focus();
+      } else if (k === 'd') groups[group].click();
       else leave();
     } else {
-      if (step) pickCard(card + step);
-      else if (k === 'd') cards[card].click();
+      if (step) {
+        pickCard(card + step);
+        if (compact.matches) cards[card].focus();
+      } else if (k === 'd') cards[card].click();
     }
   });
 
