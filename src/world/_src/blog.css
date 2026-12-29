@@ -88,6 +88,33 @@ body::before {
   font-size: clamp(16px, 1.35vw, 19px);
 }
 
+.blog-pin {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: fit-content;
+  margin-top: 24px;
+  padding: 10px 18px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  color: var(--ink);
+  text-decoration: none;
+  font-size: 17px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.blog-pin svg { color: var(--acc); flex: none; }
+.blog-pin span { margin-left: auto; color: var(--acc); font: 20px/1 var(--mono); }
+.blog-pin:hover,
+.blog-pin:focus-visible { color: var(--acc); border-color: var(--acc); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .blog-pin { transition: color .2s, border-color .2s; }
+  .blog-pin span { transition: transform .2s var(--ease); }
+  .blog-pin:hover span { transform: translateX(3px); }
+}
+
 /* ---------- пост ---------- */
 
 .feed { margin-top: 64px; }

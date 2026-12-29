@@ -1,0 +1,52 @@
+---
+layout: world/shell.njk
+title: Список аниме
+permalink: /blog/anime/
+eleventyExcludeFromCollections: true
+---
+<div class="dusk" id="dusk" aria-hidden="true"></div>
+<nav class="hud" aria-label="Хлебные крошки">
+  <span class="dot"></span>
+  <a href="{{ pathPrefix }}/"><b>БИБЛИОТЕКА</b></a>
+  <span class="sep">/</span>
+  <a href="{{ pathPrefix }}/blog/" data-back>блог</a>
+  <span class="sep">/</span>
+  <span aria-current="page">аниме</span>
+</nav>
+
+<main class="blog anime">
+  <header class="head">
+    <span class="kicker">02 / блог · {{ anime | length }} {{ anime | length | plural('тайтл', 'тайтла', 'тайтлов') }}</span>
+    <h1 class="title">{{ title }}</h1>
+    <p class="sub">Это мой неполный список просмотренного аниме. Годы выхода примерные — между сезонами порой проходит несколько лет. В комментариях делюсь впечатлениями.</p>
+    <p class="anime__key"><b>Топ</b><span>🔥 Рекомендую</span><span>😕 Смешанные чувства</span></p>
+  </header>
+
+  <table class="anime__table" aria-label="{{ title }}">
+    <thead>
+      <tr>
+        {% for label in ['Тайтл', 'Годы', 'Жанр', 'Статус', 'Комментарий', 'Топ'] %}
+        <th scope="col"{% if loop.first %} aria-sort="ascending"{% endif %}>
+          <button type="button">{{ label }} <span aria-hidden="true"></span></button>
+        </th>
+        {% endfor %}
+      </tr>
+    </thead>
+    <tbody>
+      {% set ranks = { '🔥🔥🔥': 1, '🔥🔥': 2, '🔥': 3, '😕': 4 } %}
+      {% for item in anime %}
+      <tr>
+        <th scope="row">{{ item.title | escape }}</th>
+        <td class="anime__years" data-sort="{{ item.years | escape | replace('с ', '') }}">{{ item.years | escape }}</td>
+        <td class="anime__genre">{{ item.genre | escape }}</td>
+        <td class="anime__status" data-status="{{ item.status | escape }}">{{ item.status | escape }}</td>
+        <td class="anime__comment">{{ item.comment | default('') | escape }}</td>
+        <td class="anime__top" data-sort="{{ ranks[item.top] }}">
+          {% if item.top %}<span role="img" aria-label="{{ 'Смешанные чувства' if item.top == '😕' else 'Рекомендую' }}">{{ item.top | escape }}</span>{% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  <footer class="foot"><a href="{{ pathPrefix }}/blog/" data-back>A · к ленте</a></footer>
+</main>

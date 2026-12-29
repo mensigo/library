@@ -16,7 +16,8 @@ const BLOG = path.resolve(__dirname, '../src/blog');
 
 const posts = fs.readdirSync(BLOG)
     .filter(name => name.endsWith('.md'))
-    .map(name => ({ name, data: matter(fs.readFileSync(path.join(BLOG, name), 'utf8')).data }));
+    .map(name => ({ name, data: matter(fs.readFileSync(path.join(BLOG, name), 'utf8')).data }))
+    .filter(post => !post.data.eleventyExcludeFromCollections);
 
 test('there is at least one published post (an empty feed builds no /blog/)', () => {
     expect(posts.filter(p => p.data.draft !== true).length).toBeGreaterThan(0);
