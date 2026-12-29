@@ -2,13 +2,19 @@ const fs = require("fs");
 const path = require("path");
 const syntaxHighlight = require("@11ty/eleventy-plugin-syntaxhighlight");
 const { amend, toc } = require("./lib/markdown");
+const versionAssets = require("./lib/version-assets");
 const worldFilters = require("./lib/filters");
 const { noteGroup, noteCount } = require("./lib/note-group");
 
 module.exports = function(eleventyConfig) {
     // Добавляем глобальные данные
-    eleventyConfig.addGlobalData("pathPrefix", () => {
-        return process.env.NODE_ENV === 'production' ? '/library' : '';
+    const pathPrefix = process.env.NODE_ENV === 'production' ? '/library' : '';
+    eleventyConfig.addGlobalData("pathPrefix", pathPrefix);
+
+    let outputDir;
+    eleventyConfig.on("eleventy.directories", ({ output }) => { outputDir = output; });
+    eleventyConfig.on("eleventy.after", ({ outputMode, results }) => {
+        if (outputMode === "fs" && results.length) versionAssets(outputDir, pathPrefix);
     });
 
     // Подсветка синтаксиса в fenced code blocks.
